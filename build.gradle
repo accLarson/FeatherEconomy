@@ -16,7 +16,7 @@ plugins {
 }
 
 group = 'dev.zerek'
-version = '3.0.1'
+version = '3.1.0'
 
 java {
     toolchain {
@@ -37,7 +37,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'io.papermc.paper:paper-api:26.1.2.build.+'
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
     compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
         exclude group: 'org.bukkit', module: 'bukkit'
     }
