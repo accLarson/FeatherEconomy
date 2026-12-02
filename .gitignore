@@ -102,7 +102,5 @@ build/
 
 # Common working directory
 run/
-/.codebuddy/.gitignore
-/.codebuddy/summary.md
 
 .claude/
