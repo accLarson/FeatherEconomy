@@ -3,7 +3,7 @@ package dev.zerek.feathereconomy.commands;
 import dev.zerek.feathereconomy.FeatherEconomy;
 import dev.zerek.feathereconomy.config.FeatherEconomyMessages;
 import dev.zerek.feathereconomy.managers.StorageManager;
-import dev.zerek.feathereconomy.utilities.ChatUtil;
+import dev.zerek.feathereconomy.utilities.ChatUtility;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.OfflinePlayer;
@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 public class BalanceCommand implements CommandExecutor {
     private final FeatherEconomy plugin;
     private final FeatherEconomyMessages messages;
-    private final ChatUtil chatUtil;
+    private final ChatUtility chatUtility;
     private final StorageManager storage;
     private static final TextColor PRIMARY_COLOR = TextColor.fromHexString("#949bd1");
     private static final TextColor SECONDARY_COLOR = TextColor.fromHexString("#656b96");
@@ -27,7 +27,7 @@ public class BalanceCommand implements CommandExecutor {
     public BalanceCommand(FeatherEconomy plugin) {
         this.plugin = plugin;
         this.messages = this.plugin.getFeatherEconomyMessages();
-        this.chatUtil = new ChatUtil(plugin);
+        this.chatUtility = new ChatUtility();
         this.storage = this.plugin.getStorage();
     }
 
@@ -104,11 +104,11 @@ public class BalanceCommand implements CommandExecutor {
                     default -> "th";
                 };
 
-                Component balanceLabel = chatUtil.addSpacing(Component.text(finalTargetPlayer.getName() + " balance: ", HIGHLIGHT_COLOR)
+                Component balanceLabel = chatUtility.addSpacing(Component.text(finalTargetPlayer.getName() + " balance: ", HIGHLIGHT_COLOR)
                         .append(Component.text(String.format("%,d L", balance), FOCUS_COLOR)), 186);
 
 
-                Component rankLabel = chatUtil.addSpacing(Component.text("Wealth Rank: ", SECONDARY_COLOR)
+                Component rankLabel = chatUtility.addSpacing(Component.text("Wealth Rank: ", SECONDARY_COLOR)
                         .append(Component.text(rank + suffix, HIGHLIGHT_COLOR)), 130, true);
 
                 Component yourStats = Component.empty().append(balanceLabel).append(rankLabel);
@@ -124,35 +124,35 @@ public class BalanceCommand implements CommandExecutor {
     private void displayBasicStats(CommandSender sender, int totalLapis, int activeLapis, int activeHour, int activeDay, int active7Day, int active64Day, double avgBalance, double activeAvgBalance) {
 
         // First row: Active Lapis and Active 1d
-        Component activeTotalLabel = chatUtil.addSpacing(
+        Component activeTotalLabel = chatUtility.addSpacing(
             Component.text("Total Lapis:", TITLE_COLOR)
                 .hoverEvent(Component.text("Total lapis in active accounts. \n(Accounts with transaction within 64 days)", SECONDARY_COLOR)), 70);
-        Component activeTotalValue = chatUtil.addSpacing(Component.text(String.format("%,d L", activeLapis), PRIMARY_COLOR), 75, true);
+        Component activeTotalValue = chatUtility.addSpacing(Component.text(String.format("%,d L", activeLapis), PRIMARY_COLOR), 75, true);
 
-        Component activeDayLabel = chatUtil.addSpacing(
+        Component activeDayLabel = chatUtility.addSpacing(
             Component.text("Active 1d:", TITLE_COLOR)
                 .hoverEvent(Component.text("Accounts with transactions in the last 24 hours", SECONDARY_COLOR)), 70);
-        Component activeDayValue = chatUtil.addSpacing(Component.text(String.format("%,d", activeDay), PRIMARY_COLOR), 30, true);
+        Component activeDayValue = chatUtility.addSpacing(Component.text(String.format("%,d", activeDay), PRIMARY_COLOR), 30, true);
 
         sender.sendMessage(Component.empty()
             .append(activeTotalLabel).append(activeTotalValue)
-            .append(chatUtil.addSpacing(Component.empty(), 71))
+            .append(chatUtility.addSpacing(Component.empty(), 71))
             .append(activeDayLabel).append(activeDayValue));
 
         // Second row: Active Average Balance and Active 64d
-        Component activeAvgLabel = chatUtil.addSpacing(
+        Component activeAvgLabel = chatUtility.addSpacing(
             Component.text("Avg Lapis:", TITLE_COLOR)
                 .hoverEvent(Component.text("Average lapis balance of active accounts. \n(Accounts with transaction within 64 days)", SECONDARY_COLOR)), 70);
-        Component activeAvgValue = chatUtil.addSpacing(Component.text(String.format("%,d L", (int)activeAvgBalance), PRIMARY_COLOR), 75, true);
+        Component activeAvgValue = chatUtility.addSpacing(Component.text(String.format("%,d L", (int)activeAvgBalance), PRIMARY_COLOR), 75, true);
 
-        Component active64DayLabel = chatUtil.addSpacing(
+        Component active64DayLabel = chatUtility.addSpacing(
                 Component.text("Active 64d:", TITLE_COLOR)
                         .hoverEvent(Component.text("Accounts with transactions in the last 64 days", SECONDARY_COLOR)), 70);
-        Component active64DayValue = chatUtil.addSpacing(Component.text(String.format("%,d", active64Day), PRIMARY_COLOR), 30, true);
+        Component active64DayValue = chatUtility.addSpacing(Component.text(String.format("%,d", active64Day), PRIMARY_COLOR), 30, true);
 
         sender.sendMessage(Component.empty()
                 .append(activeAvgLabel).append(activeAvgValue)
-                .append(chatUtil.addSpacing(Component.empty(), 71))
+                .append(chatUtility.addSpacing(Component.empty(), 71))
                 .append(active64DayLabel).append(active64DayValue));
 
         sender.sendMessage(Component.empty());
@@ -160,10 +160,10 @@ public class BalanceCommand implements CommandExecutor {
 
     private void displayWealthDistribution(CommandSender sender, int totalAccounts, int activeAccounts, double top4All, double top16All, double top64All, double top4Active, double top16Active, double top64Active) {
         // Wealth Distribution header
-        Component wealthTitle = chatUtil.addSpacing(Component.text("Wealth Distribution:", TITLE_COLOR), 136);
-        Component top4Label = chatUtil.addSpacing(Component.text("Top 4", TITLE_COLOR), 60,true);
-        Component top16Label = chatUtil.addSpacing(Component.text("Top 16", TITLE_COLOR), 60,true);
-        Component top64Label = chatUtil.addSpacing(Component.text("Top 64", TITLE_COLOR), 60,true);
+        Component wealthTitle = chatUtility.addSpacing(Component.text("Wealth Distribution:", TITLE_COLOR), 136);
+        Component top4Label = chatUtility.addSpacing(Component.text("Top 4", TITLE_COLOR), 60,true);
+        Component top16Label = chatUtility.addSpacing(Component.text("Top 16", TITLE_COLOR), 60,true);
+        Component top64Label = chatUtility.addSpacing(Component.text("Top 64", TITLE_COLOR), 60,true);
         sender.sendMessage(Component.text("").append(wealthTitle).append(top4Label).append(top16Label).append(top64Label));
 
         // Distribution rows
@@ -185,7 +185,7 @@ public class BalanceCommand implements CommandExecutor {
            .append(Component.text("\nof " + wealthScope + "\n", TITLE_COLOR))
            .append(Component.text(String.format("%,d L", topLapis), PRIMARY_COLOR));
 
-        return chatUtil.addSpacing(
+        return chatUtility.addSpacing(
             Component.text("", SECONDARY_COLOR)
                .append(Component.text(String.format("%.1f%%", wealthPercent), PRIMARY_COLOR))
                .hoverEvent(hoverText), 60,true);
@@ -201,8 +201,8 @@ public class BalanceCommand implements CommandExecutor {
         };
 
         // Create the label and count as a grouped component with shared hover
-        Component labelText = chatUtil.addSpacing(Component.text("Active Accounts", TITLE_COLOR), 80);
-        Component countText = chatUtil.addSpacing(Component.text(String.format("(%,d)", totalAccounts), SECONDARY_COLOR), 40,true);
+        Component labelText = chatUtility.addSpacing(Component.text("Active Accounts", TITLE_COLOR), 80);
+        Component countText = chatUtility.addSpacing(Component.text(String.format("(%,d)", totalAccounts), SECONDARY_COLOR), 40,true);
 
         // Group the label and count together with shared hover text
         Component labelSpace = Component.empty()
@@ -210,7 +210,7 @@ public class BalanceCommand implements CommandExecutor {
             .append(countText)
             .hoverEvent(Component.text(hoverText, SECONDARY_COLOR));
 
-        Component emptySpace = chatUtil.addSpacing(Component.empty(),16);
+        Component emptySpace = chatUtility.addSpacing(Component.empty(),16);
 
         Component top4Value = createTopNComponent(label, 4, top4Percent);
         Component top16Value = createTopNComponent(label, 16, top16Percent);

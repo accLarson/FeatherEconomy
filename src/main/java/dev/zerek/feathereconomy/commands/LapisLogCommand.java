@@ -4,7 +4,7 @@ import dev.zerek.feathereconomy.FeatherEconomy;
 import dev.zerek.feathereconomy.config.FeatherEconomyMessages;
 import dev.zerek.feathereconomy.managers.StorageManager;
 import dev.zerek.feathereconomy.managers.StorageManager.Transaction;
-import dev.zerek.feathereconomy.utilities.ChatUtil;
+import dev.zerek.feathereconomy.utilities.ChatUtility;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -29,7 +29,7 @@ public class LapisLogCommand implements CommandExecutor {
 
     private final FeatherEconomy plugin;
     private final FeatherEconomyMessages messages;
-    private final ChatUtil chatUtil;
+    private final ChatUtility chatUtility;
     private final StorageManager storage;
 
     private static final TextColor PRIMARY = TextColor.fromHexString("#949bd1");
@@ -44,7 +44,7 @@ public class LapisLogCommand implements CommandExecutor {
     public LapisLogCommand(FeatherEconomy plugin) {
         this.plugin = plugin;
         this.messages = plugin.getFeatherEconomyMessages();
-        this.chatUtil = new ChatUtil(plugin);
+        this.chatUtility = new ChatUtility();
         this.storage = plugin.getStorage();
     }
 
@@ -154,11 +154,11 @@ public class LapisLogCommand implements CommandExecutor {
 
     private Component buildColumnHeader() {
         return Component.empty()
-                .append(chatUtil.addSpacing(Component.text("Date", TITLE), 40))
-                .append(chatUtil.addSpacing(Component.text("Amount", TITLE), 65, true))
+                .append(chatUtility.addSpacing(Component.text("Date", TITLE), 40))
+                .append(chatUtility.addSpacing(Component.text("Amount", TITLE), 65, true))
                 .append(Component.text("  "))
-                .append(chatUtil.addSpacing(Component.text("Action", TITLE), 140))
-                .append(chatUtil.addSpacing(Component.text("Balance", TITLE), 65, true));
+                .append(chatUtility.addSpacing(Component.text("Action", TITLE), 140))
+                .append(chatUtility.addSpacing(Component.text("Balance", TITLE), 65, true));
     }
 
     private Component buildRow(Transaction tx, Map<UUID, String> nameCache) {
@@ -172,9 +172,9 @@ public class LapisLogCommand implements CommandExecutor {
                 .append(Component.newline())
                 .append(Component.text("/servertime", SECONDARY));
 
-        Component date = chatUtil.addSpacing(
+        Component date = chatUtility.addSpacing(
                 Component.text(dateStr, SECONDARY).hoverEvent(HoverEvent.showText(dateHover)), 40);
-        Component amount = chatUtil.addSpacing(Component.text(amountStr, amountColorFor(tx)), 65, true);
+        Component amount = chatUtility.addSpacing(Component.text(amountStr, amountColorFor(tx)), 65, true);
         Component typeText = Component.text(typeLabel, TITLE);
         if (tx.detail() != null) {
             try {
@@ -183,8 +183,8 @@ public class LapisLogCommand implements CommandExecutor {
                 typeText = Component.text(typeLabel, TITLE);
             }
         }
-        Component type = chatUtil.addSpacing(typeText, 140);
-        Component balance = chatUtil.addSpacing(Component.text(balanceStr, PRIMARY), 65, true);
+        Component type = chatUtility.addSpacing(typeText, 140);
+        Component balance = chatUtility.addSpacing(Component.text(balanceStr, PRIMARY), 65, true);
 
         return Component.empty()
                 .append(date)
